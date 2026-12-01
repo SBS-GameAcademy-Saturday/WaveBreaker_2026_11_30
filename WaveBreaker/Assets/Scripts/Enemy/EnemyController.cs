@@ -19,7 +19,18 @@ public class EnemyController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if(GameManager.Instance.player == null)
+            return;
         Vector3 direction = (target.position - transform.position).normalized;
         rigidbody.linearVelocity = direction * speed;
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        var damageable = other.GetComponent<Damageable>();
+        if (damageable != null)
+        {
+            damageable.TakeDamage(10);
+        }
     }
 }

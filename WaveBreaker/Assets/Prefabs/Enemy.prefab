@@ -13,9 +13,10 @@ GameObject:
   - component: {fileID: 1869016615019269233}
   - component: {fileID: 1438331568347223562}
   - component: {fileID: 4746200346374135071}
+  - component: {fileID: 4791417911811492484}
   m_Layer: 0
   m_Name: Enemy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -183,3 +184,17 @@ MonoBehaviour:
   speed: 3
   target: {fileID: 0}
   rigidbody: {fileID: 0}
+--- !u!114 &4791417911811492484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6673236034789016213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deab7790c319434b880a32e7d87221a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Damageable
+  _currentHealth: 100
+  _maxHealth: 100
