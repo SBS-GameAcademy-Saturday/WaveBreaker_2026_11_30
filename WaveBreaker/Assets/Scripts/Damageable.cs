@@ -12,12 +12,21 @@ public class Damageable : MonoBehaviour
         _currentHealth = _maxHealth;
     }
 
+    private void OnEnable()
+    {
+        _currentHealth = _maxHealth;
+    }
+
     public void TakeDamage(int damage)
     {
         _currentHealth -= damage;
         if (_currentHealth <= 0)
         {
-            Destroy(this.gameObject);
+            gameObject.SetActive(false);
+            if (gameObject.CompareTag("Enemy"))
+            {
+                SpawnManager.Instance.ReleaseMonster(gameObject);
+            }
         }
     }
 }
