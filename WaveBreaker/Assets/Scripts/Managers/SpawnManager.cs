@@ -6,19 +6,19 @@ using Random = UnityEngine.Random;
 public class SpawnManager : Managers<SpawnManager>
 {
     // 몬스터 Prefab
-    [SerializeField] private GameObject _enemyPrefab;
-
+    [SerializeField] private MonsterDataSo monsterDataSo;
+    
     // Player 오브젝트
-    [SerializeField] private GameObject _player;
+    [SerializeField] private GameObject player;
 
     // 플레이어를 중심으로 몬스터를 스폰할 최소 Radius
-    [SerializeField] private float _spawnMinRadius;
+    [SerializeField] private float spawnMinRadius;
 
     // 플레이어를 중심으로 몬스터를 스폰할 최대 Radius
-    [SerializeField] private float _spawnMaxRadius;
+    [SerializeField] private float spawnMaxRadius;
 
     // 스폰 주기
-    [SerializeField] private float _spawnTimer = 1;
+    [SerializeField] private float spawnTimer = 1;
 
     // 스폰한 몬스터 Object Pool
     private ObjectPool<GameObject> _monsterPool;
@@ -43,11 +43,11 @@ public class SpawnManager : Managers<SpawnManager>
     // Update is called once per frame
     void Update()
     {
-        if (_player == null)
+        if (player == null)
             return;
 
         _spawnElapsedTime += Time.deltaTime;
-        if (_spawnElapsedTime < _spawnTimer)
+        if (_spawnElapsedTime < spawnTimer)
         {
             return;
         }
@@ -61,14 +61,22 @@ public class SpawnManager : Managers<SpawnManager>
 
     private GameObject OnCreateMonster()
     {
+        if(monsterDataSo == null || monsterDataSo.Prefab == null)
+            return null;
         // Prefab을 동적으로 하이러라키에 생성해주는 코드
-        var enemy = Instantiate(_enemyPrefab);
+        var enemy = Instantiate(monsterDataSo.Prefab);
         return enemy;
     }
 
     private void OnGetMonster(GameObject monster)
     {
         monster.SetActive(true);
+
+        var monsterDataInitializers = monster.GetComponents<IMonsterDataInitializer>();
+        foreach (var initializer in monsterDataInitializers)
+        {
+            initializer.Initialize(monsterDataSo);
+        }
     }
 
     private void OnReleaseMonster(GameObject monster)
@@ -79,11 +87,11 @@ public class SpawnManager : Managers<SpawnManager>
     private Vector2 GetSpawnPositionOnPlayer()
     {
         // 플레이어를 중심으로 원을 그려서 그 주변에 랜덤으로 몬스터를 생성
-        Vector2 randomPosition = Random.insideUnitCircle.normalized * Random.Range(_spawnMinRadius, _spawnMaxRadius);
+        Vector2 randomPosition = Random.insideUnitCircle.normalized * Random.Range(spawnMinRadius, spawnMaxRadius);
 
         // 플레이어의 위치를 더해서 플레이어 중심으로 해당 Position을 구한다.
-        randomPosition.x += _player.transform.position.x;
-        randomPosition.y += _player.transform.position.y;
+        randomPosition.x += player.transform.position.x;
+        randomPosition.y += player.transform.position.y;
         
         return randomPosition;
     }
@@ -96,13 +104,13 @@ public class SpawnManager : Managers<SpawnManager>
 // Scene 뷰에 반경 원을 그려주는 유니티 함수
     private void OnDrawGizmos()
     {
-        if(_player == null)
+        if(player == null)
             return;
         
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(_player.transform.position, _spawnMinRadius);
+        Gizmos.DrawWireSphere(player.transform.position, spawnMinRadius);
         
         Gizmos.color = Color.green;
-        Gizmos.DrawWireSphere(_player.transform.position, _spawnMaxRadius);
+        Gizmos.DrawWireSphere(player.transform.position, spawnMaxRadius);
     }
 }

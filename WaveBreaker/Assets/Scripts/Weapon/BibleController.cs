@@ -6,11 +6,11 @@ using UnityEngine.InputSystem;
 public class BibleController : MonoBehaviour
 {
     // 성경 프리팹
-    [SerializeField] private GameObject _weaponPrefab;
+    [SerializeField] private GameObject weaponPrefab;
     // 중심으로부터 얼만큼 떨어질건지에 대한 반지름 값
-    [SerializeField] private float _radius = 2.5f;
+    [SerializeField] private float radius = 2.5f;
     // 공전 속도
-    [SerializeField] private float _rotateSpeed = 180f;
+    [SerializeField] private float rotateSpeed = 180f;
     
     private List<Transform> _bibles = new List<Transform>();
     // 공전 기준 Angle
@@ -31,7 +31,7 @@ public class BibleController : MonoBehaviour
         }
         
         // 시계 방향은 -=, 반시계 방향은 +=
-        _currentAngle -= _rotateSpeed * Time.deltaTime;
+        _currentAngle -= rotateSpeed * Time.deltaTime;
         if (_currentAngle <= -360f)
             _currentAngle += 360f;
         
@@ -50,14 +50,14 @@ public class BibleController : MonoBehaviour
             
             // Mathf.Cos(Radian)은 cosθ 값을 반환하고 cosθ = x / r 이기 때문에 r을 곱하면 x 값이 나온다.
             // Mathf.Sin(Radian)은 sinθ 값을 반환하고 sinθ = y / r 이기 때문에 r을 곱하면 y 값이 나온다.
-            Vector2 offset = new Vector2(Mathf.Cos(angleRad), Mathf.Sin(angleRad)) * _radius;
+            Vector2 offset = new Vector2(Mathf.Cos(angleRad), Mathf.Sin(angleRad)) * radius;
             _bibles[i].position = new Vector3(transform.position.x + offset.x, transform.position.y + offset.y, transform.position.z);
         }
     }
 
     public void AddBible()
     {
-        GameObject newBible = Instantiate(_weaponPrefab);
+        GameObject newBible = Instantiate(weaponPrefab);
         newBible.transform.position = transform.position;
         _bibles.Add(newBible.transform);
     }
@@ -66,6 +66,6 @@ public class BibleController : MonoBehaviour
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.cyan;
-        Gizmos.DrawWireSphere(transform.position, _radius);
+        Gizmos.DrawWireSphere(transform.position, radius);
     }
 }

@@ -1,13 +1,14 @@
 ﻿using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
-public class Damageable : MonoBehaviour
+public class Damageable : MonoBehaviour , IMonsterDataInitializer
 {
-    [SerializeField] private int _currentHealth = 100;
-    [SerializeField] private int _maxHealth = 100;
-    [SerializeField] private float _invincibleTime = 0.7f;
+    [SerializeField] private int currentHealth = 100;
+    [SerializeField] private int maxHealth = 100;
+    [SerializeField] private float invincibleTime = 0.7f;
 
-    public bool IsDead => _currentHealth <= 0;
+    public bool IsDead => currentHealth <= 0;
     public bool IsInvincible => _invincibleTimer > 0;
     
     private Animator _animator;
@@ -15,7 +16,7 @@ public class Damageable : MonoBehaviour
     
     private void Start()
     {
-        _currentHealth = _maxHealth;
+        currentHealth = maxHealth;
         _animator = GetComponent<Animator>();
         _invincibleTimer = 0;
     }
@@ -28,9 +29,10 @@ public class Damageable : MonoBehaviour
         }
     }
 
-    private void OnEnable()
+    public void Initialize(MonsterDataSo monsterDataSo)
     {
-        _currentHealth = _maxHealth;
+        maxHealth = monsterDataSo.Hp;
+        currentHealth = monsterDataSo.Hp;
     }
 
     public void TakeDamage(int damage)
@@ -41,16 +43,16 @@ public class Damageable : MonoBehaviour
             return;
         
         //Mathf.Clamp(현재 갱신할 값, 최솟값, 최댓값) => 최소, 최대 사이의 값으로 보간 처리한다.
-        _currentHealth = Mathf.Clamp(_currentHealth - damage, 0, _maxHealth);
+        currentHealth = Mathf.Clamp(currentHealth - damage, 0, maxHealth);
         // 데미지를 받으면 무적 시간으로 초기화 한다.
-        _invincibleTimer = _invincibleTime;
+        _invincibleTimer = invincibleTime;
         
         if (_animator != null)
         {
             _animator.SetTrigger("Hit");
         }
         
-        if (_currentHealth <= 0)
+        if (currentHealth <= 0)
         {
             if (gameObject.CompareTag("Enemy"))
             {

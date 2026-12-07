@@ -259,6 +259,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 196d1d0214138234ebc87adbc9200577, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  stageDataSo: {fileID: 11400000, guid: b5edd13c5d450554a89752026ad1f331, type: 2}
   player: {fileID: 935921841}
 --- !u!1 &519420028
 GameObject:
@@ -839,9 +840,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: deab7790c319434b880a32e7d87221a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  _currentHealth: 100
-  _maxHealth: 100
-  _invincibleTime: 0.7
+  currentHealth: 100
+  maxHealth: 100
+  invincibleTime: 0.7
 --- !u!61 &935921846
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -900,9 +901,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14e76595c705ad6459e33d7310dcc59c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BibleController
-  _weaponPrefab: {fileID: 2762247118886815998, guid: f62390739ca0ab84e8459b1c8902a840, type: 3}
-  _radius: 4
-  _rotateSpeed: 180
+  weaponPrefab: {fileID: 2762247118886815998, guid: f62390739ca0ab84e8459b1c8902a840, type: 3}
+  radius: 2.5
+  rotateSpeed: 180
 --- !u!95 &935921848
 Animator:
   serializedVersion: 7
@@ -11456,11 +11457,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ff885c7e4e55b84a9636c4eb23a392d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnManager
-  _enemyPrefab: {fileID: 6673236034789016213, guid: b9c5ab8ab5acd8548ba42247d4d53e26, type: 3}
-  _player: {fileID: 935921839}
-  _spawnMinRadius: 12
-  _spawnMaxRadius: 20
-  _spawnTimer: 1
+  monsterDataSo: {fileID: 11400000, guid: 516d70772ee20d9428aa3a185e623a7a, type: 2}
+  player: {fileID: 935921839}
+  spawnMinRadius: 15
+  spawnMaxRadius: 20
+  spawnTimer: 1
 --- !u!4 &1331446694
 Transform:
   m_ObjectHideFlags: 0

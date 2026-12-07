@@ -5,7 +5,8 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float speed = 5.0f;
-    
+
+ 
     private Damageable _damageable;
     private Rigidbody2D _rigidbody2D;
     private Animator _animator;
