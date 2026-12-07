@@ -6,38 +6,39 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float speed = 5.0f;
 
- 
+    [SerializeField] private int maxExp = 100;
+    [SerializeField] private int currentExp = 0;
+    [SerializeField] private int level = 1;
+    
     private Damageable _damageable;
     private Rigidbody2D _rigidbody2D;
     private Animator _animator;
-    
+
     private Vector2 _input = Vector2.zero;
-    
-    
-    
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        _damageable  = GetComponent<Damageable>();
+        _damageable = GetComponent<Damageable>();
         _rigidbody2D = GetComponent<Rigidbody2D>();
-        _animator =  GetComponent<Animator>();
+        _animator = GetComponent<Animator>();
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
-        if(IsGameOver())
+        if (IsGameOver())
         {
             _rigidbody2D.linearVelocity = Vector2.zero;
             return;
         }
-        
+
         _rigidbody2D.linearVelocity = _input * speed;
     }
 
     void Update()
     {
-        if(IsGameOver())
+        if (IsGameOver())
             return;
 
         _animator.SetBool("IsMoving", _input.sqrMagnitude > 0);
@@ -52,9 +53,9 @@ public class PlayerController : MonoBehaviour
 
     private void FlipDirection()
     {
-        if(IsGameOver())
+        if (IsGameOver())
             return;
-        
+
         if (_input.x < 0 && transform.localScale.x > 0)
         {
             transform.localScale = new Vector3(-1, 1, 1);
@@ -64,9 +65,21 @@ public class PlayerController : MonoBehaviour
             transform.localScale = new Vector3(1, 1, 1);
         }
     }
-    
+
     private bool IsGameOver()
     {
         return _damageable != null && _damageable.IsDead;
     }
+
+    public void AddExp(int amount)
+    {
+        currentExp += amount;
+        if (currentExp >= maxExp)
+        {
+            level++;
+            currentExp = 0;
+            maxExp *= 2;
+        }
+    }
+
 }

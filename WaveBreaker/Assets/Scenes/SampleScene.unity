@@ -801,6 +801,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   speed: 5
+  maxExp: 100
+  currentExp: 0
+  level: 1
 --- !u!50 &935921844
 Rigidbody2D:
   serializedVersion: 5

@@ -57,6 +57,11 @@ public class Damageable : MonoBehaviour , IMonsterDataInitializer
             if (gameObject.CompareTag("Enemy"))
             {
                 SpawnManager.Instance.ReleaseMonster(gameObject);
+                var playerController = GameManager.Instance.player.GetComponent<PlayerController>();
+                if (playerController != null)
+                {
+                    playerController.AddExp(10);
+                }
             }
             else
             {

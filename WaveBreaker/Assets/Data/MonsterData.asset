@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c261636e1ed04754ab821a048eaa5385, type: 3}
   m_Name: MonsterData
   m_EditorClassIdentifier: Assembly-CSharp::MonsterDataSo
-  Hp: 100
+  Hp: 20
   ATK: 5
   Prefab: {fileID: 6673236034789016213, guid: b9c5ab8ab5acd8548ba42247d4d53e26, type: 3}
