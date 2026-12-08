@@ -197,9 +197,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: deab7790c319434b880a32e7d87221a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
-  _currentHealth: 100
-  _maxHealth: 100
-  _invincibleTime: 0.7
+  currentHealth: 100
+  maxHealth: 100
+  invincibleTime: 0.7
+  rewardDataSo: {fileID: 11400000, guid: 5bac4e25bfcdd4c4bb08827e0357ce8f, type: 2}
 --- !u!114 &8553258707113014544
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212,3 +213,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff7c4e505f744957a423a796c4fc5705, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Attacker
+  attack: 0

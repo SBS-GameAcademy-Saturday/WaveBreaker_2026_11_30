@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c7034e5dc96a8f44a249a5c6cab67be, type: 3}
+  m_Name: RewardData
+  m_EditorClassIdentifier: Assembly-CSharp::RewardDataSo
+  RewardDatas:
+  - prefab: {fileID: 6762078562178738857, guid: 9778285012aeeaa4db82696d53b4a4c6, type: 3}
+    weight: 0.95
+  - prefab: {fileID: 2170427183013741175, guid: 4f82290b51b39404e909ae0a618f021f, type: 3}
+    weight: 0.05

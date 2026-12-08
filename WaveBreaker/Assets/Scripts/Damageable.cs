@@ -7,6 +7,7 @@ public class Damageable : MonoBehaviour , IMonsterDataInitializer
     [SerializeField] private int currentHealth = 100;
     [SerializeField] private int maxHealth = 100;
     [SerializeField] private float invincibleTime = 0.7f;
+    [SerializeField] private RewardDataSo rewardDataSo;
 
     public bool IsDead => currentHealth <= 0;
     public bool IsInvincible => _invincibleTimer > 0;
@@ -54,19 +55,26 @@ public class Damageable : MonoBehaviour , IMonsterDataInitializer
         
         if (currentHealth <= 0)
         {
-            if (gameObject.CompareTag("Enemy"))
-            {
-                SpawnManager.Instance.ReleaseMonster(gameObject);
-                var playerController = GameManager.Instance.player.GetComponent<PlayerController>();
-                if (playerController != null)
-                {
-                    playerController.AddExp(10);
-                }
-            }
-            else
-            {
-                _animator.SetBool("Death",true);
-            }
+            OnDeath();
+        }
+    }
+
+    private void OnDeath()
+    {
+        if (rewardDataSo != null)
+        {
+            var rewardData = rewardDataSo.GetRewardData();
+            var rewardObject = Instantiate(rewardData.prefab);
+            rewardObject.transform.position = transform.position;
+        }
+            
+        if (gameObject.CompareTag("Enemy"))
+        {
+            SpawnManager.Instance.ReleaseMonster(gameObject);
+        }
+        else
+        {
+            _animator.SetBool("Death",true);
         }
     }
 }

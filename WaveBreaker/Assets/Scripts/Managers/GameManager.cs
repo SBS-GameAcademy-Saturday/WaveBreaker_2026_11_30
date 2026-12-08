@@ -27,6 +27,6 @@ public class GameManager : Managers<GameManager>
 
     private void GameOver()
     {
-        Debug.Log("GameOver");
+        // Debug.Log("GameOver");
     }
 }
