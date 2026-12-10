@@ -1,8 +1,10 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 public class Attacker : MonoBehaviour , IMonsterDataInitializer
 {
     [SerializeField] private int attack;
+    [SerializeField] private List<string> tagFilters = new List<string>();
     
     public void Initialize(MonsterDataSo monsterDataSo)
     {
@@ -12,7 +14,7 @@ public class Attacker : MonoBehaviour , IMonsterDataInitializer
     private void OnTriggerEnter2D(Collider2D other)
     {
         var damageable = other.GetComponent<Damageable>();
-        if (damageable != null)
+        if (damageable != null && tagFilters.Contains(other.tag))
         {
             damageable.TakeDamage(attack);
         }

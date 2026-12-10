@@ -50,7 +50,7 @@ public class Damageable : MonoBehaviour , IMonsterDataInitializer
         
         if (_animator != null)
         {
-            _animator.SetTrigger("Hit");
+            _animator.SetTrigger(Constants.HitString);
         }
         
         if (currentHealth <= 0)
@@ -75,7 +75,7 @@ public class Damageable : MonoBehaviour , IMonsterDataInitializer
         }
         else
         {
-            _animator.SetBool("Death",true);
+            _animator.SetBool(Constants.DeathString,true);
         }
     }
 }

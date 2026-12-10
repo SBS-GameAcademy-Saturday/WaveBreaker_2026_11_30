@@ -15,3 +15,5 @@ MonoBehaviour:
   Hp: 20
   ATK: 5
   Prefab: {fileID: 6673236034789016213, guid: b9c5ab8ab5acd8548ba42247d4d53e26, type: 3}
+  orkAsset: {fileID: 7108339969198208228, guid: bf124212112aafe49a041d1571a48e1e, type: 3}
+  bloodMonsterAsset: {fileID: 7108339969198208228, guid: eb9ba9269170f09408d9f161de921e24, type: 3}

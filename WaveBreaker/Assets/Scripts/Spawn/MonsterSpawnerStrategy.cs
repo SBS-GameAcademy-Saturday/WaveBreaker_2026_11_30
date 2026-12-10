@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.Pool;
+using UnityEngine.U2D.Animation;
 
 public class MonsterSpawnerStrategy : ISpawnStrategy
 {
@@ -42,7 +43,10 @@ public class MonsterSpawnerStrategy : ISpawnStrategy
 
     public GameObject SpawnObject()
     {
-        return _objectPool.Get();
+        var monster = _objectPool.Get();
+        var library = monster.GetComponent<SpriteLibrary>();
+        library.spriteLibraryAsset = Random.value < 0.5f ? _monsterDataSo.orkAsset : _monsterDataSo.bloodMonsterAsset;
+        return monster;
     }
 
     public void Release(GameObject monster)
