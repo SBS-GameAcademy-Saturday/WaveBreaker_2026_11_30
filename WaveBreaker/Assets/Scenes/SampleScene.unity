@@ -845,6 +845,8 @@ MonoBehaviour:
   maxHealth: 100
   invincibleTime: 0.7
   rewardDataSo: {fileID: 0}
+  deathAnimationTime: 0.5
+  fadeEffectTickTime: 0.1
 --- !u!61 &935921846
 BoxCollider2D:
   m_ObjectHideFlags: 0
