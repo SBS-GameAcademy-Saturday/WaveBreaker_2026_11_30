@@ -50,6 +50,8 @@ public class EnemyController : MonoBehaviour
             return true;
         if (GameManager.Instance.player == null)
             return true;
+        if(GameManager.Instance.IsGameEnd())
+            return true;
         return false;
     }
 

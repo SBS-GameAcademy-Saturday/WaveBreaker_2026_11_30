@@ -22,8 +22,6 @@ public class Damageable : MonoBehaviour , IMonsterDataInitializer
     private void Start()
     {
         currentHealth = maxHealth;
-        _renderer = GetComponent<SpriteRenderer>();
-        _animator = GetComponent<Animator>();
         _invincibleTimer = 0;
     }
 
@@ -37,8 +35,12 @@ public class Damageable : MonoBehaviour , IMonsterDataInitializer
 
     public void Initialize(MonsterDataSo monsterDataSo)
     {
+        _renderer = GetComponent<SpriteRenderer>();
+        _animator = GetComponent<Animator>();
+        
         maxHealth = monsterDataSo.Hp;
         currentHealth = monsterDataSo.Hp;
+        _renderer.color = new Color(1f, 1f, 1f, 1f);
     }
 
     public void TakeDamage(int damage)
@@ -106,8 +108,5 @@ public class Damageable : MonoBehaviour , IMonsterDataInitializer
             .Release(gameObject);
     }
 
-    private void OnEnable()
-    {
-        _renderer.color = new Color(1f, 1f, 1f, 1f);
-    }
+
 }

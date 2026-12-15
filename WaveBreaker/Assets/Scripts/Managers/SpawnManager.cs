@@ -56,7 +56,8 @@ public class SpawnManager : Managers<SpawnManager>
     // Update is called once per frame
     void Update()
     {
-        if (player == null)
+        if (player == null || 
+            GameManager.Instance.IsGameEnd())
             return;
 
         _spawnElapsedTime += Time.deltaTime;
