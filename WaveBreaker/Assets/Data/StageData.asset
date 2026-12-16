@@ -12,4 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 458f3e7314d6497295350cb35d162864, type: 3}
   m_Name: StageData
   m_EditorClassIdentifier: Assembly-CSharp::StageDataSo
-  StageTimer: 3
+  StageTimer: 600
+  StartCountDown: 3
+  StageLevelDatas:
+  - Order: 1
+    StartTime: 0
+    EndTime: 300
+    MonsterDataSos:
+    - {fileID: 11400000, guid: 516d70772ee20d9428aa3a185e623a7a, type: 2}
+  - Order: 2
+    StartTime: 300
+    EndTime: 600
+    MonsterDataSos:
+    - {fileID: 11400000, guid: a6b220a64c14c0f42a59239a210bd39a, type: 2}
