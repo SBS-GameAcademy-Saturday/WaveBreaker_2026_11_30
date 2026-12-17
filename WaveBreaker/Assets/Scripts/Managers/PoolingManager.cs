@@ -54,6 +54,7 @@ public class PoolingManager : Managers<PoolingManager>
         if (_owners.TryGetValue(instance, out var pool))
         {
             pool.Release(instance);
+            _owners.Remove(instance);
         }
         else
         {

@@ -8,7 +8,6 @@ public class SpawnManager : Managers<SpawnManager>
 {
     public enum SpawnType
     {
-        Monster,
         RewardItem
     }
 
@@ -31,10 +30,8 @@ public class SpawnManager : Managers<SpawnManager>
     [SerializeField] private float spawnTimer = 1;
 
     private ObjectPool<GameObject> _rewardItemPool;
-
-    private Dictionary<SpawnType, ISpawnStrategy> _spawnStrategies;
-
-    private List<MonsterSpawnerStrategy> _monsterSpawners;
+    
+    private List<MonsterSpawner> _monsterSpawners;
 
     // 스폰한 경과 시간
     private float _spawnElapsedTime = 0;
@@ -42,17 +39,13 @@ public class SpawnManager : Managers<SpawnManager>
     protected override void Init()
     {
         base.Init();
-        _spawnStrategies = new Dictionary<SpawnType, ISpawnStrategy>
-        {
-            { SpawnType.RewardItem, new RewardItemSpawnStrategy(rewardDataSo) }
-        };
         
-        _monsterSpawners = new List<MonsterSpawnerStrategy>();
+        _monsterSpawners = new List<MonsterSpawner>();
         foreach (var stageLevelData in stageDataSo.StageLevelDatas)
         {
             foreach (var monsterDataSo in stageLevelData.MonsterDataSos)
             {
-                _monsterSpawners.Add(new MonsterSpawnerStrategy(monsterDataSo));
+                _monsterSpawners.Add(new MonsterSpawner(stageLevelData, monsterDataSo));
             }
         }
     }
@@ -72,25 +65,9 @@ public class SpawnManager : Managers<SpawnManager>
 
         foreach (var monsterSpawnerStrategy in _monsterSpawners)
         {
-            monsterSpawnerStrategy.Update();
+            monsterSpawnerStrategy.Update(GameManager.Instance.StageElapsedTime,
+                GetSpawnPositionOnPlayer());
         }
-        
-        // _spawnElapsedTime += Time.deltaTime;
-        // if (_spawnElapsedTime < spawnTimer)
-        // {
-        //     return;
-        // }
-        //
-        // // 생성 경과 시간이 생성 시간보다 커지면 0으로 초기화
-        // _spawnElapsedTime = 0;
-        //
-        // var monster = _spawnStrategies[SpawnType.Monster].SpawnObject();
-        // monster.transform.position = GetSpawnPositionOnPlayer();
-    }
-
-    public ISpawnStrategy GetSpawnStrategy(SpawnType spawnType)
-    {
-        return _spawnStrategies[spawnType];
     }
     
     private Vector2 GetSpawnPositionOnPlayer()

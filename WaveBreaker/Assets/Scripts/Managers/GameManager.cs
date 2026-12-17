@@ -22,6 +22,7 @@ public class GameManager : Managers<GameManager>
     public GameState GameState { get; private set; } = GameState.Start;
 
     public float StageTimer { get; private set; } = 0;
+    public float StageElapsedTime { get; private set; } = 0;
 
     private void Start()
     {
@@ -41,6 +42,7 @@ public class GameManager : Managers<GameManager>
             StageTimer = 0;
             GameOver();
         }
+        StageElapsedTime = stageDataSo.StageTimer - StageTimer;
         
         GUIManager.Instance.GameHud.SetTimer(StageTimer);
     }

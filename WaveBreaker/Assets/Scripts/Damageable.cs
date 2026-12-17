@@ -70,8 +70,8 @@ public class Damageable : MonoBehaviour , IMonsterDataInitializer
     {
         if (rewardDataSo != null)
         {
-            var rewardObject = SpawnManager.Instance.GetSpawnStrategy(SpawnManager.SpawnType.RewardItem)
-                .SpawnObject();
+            var rewardData = rewardDataSo.GetRewardData();
+            var rewardObject = PoolingManager.Instance.Get(rewardData.prefab);
             rewardObject.transform.position = transform.position;
         }
             
@@ -103,9 +103,8 @@ public class Damageable : MonoBehaviour , IMonsterDataInitializer
         }
 
         yield return null;
-        // SpawnManager에 자기 자신을 반환
-        SpawnManager.Instance.GetSpawnStrategy(SpawnManager.SpawnType.Monster)
-            .Release(gameObject);
+        // PoolingManager에 자기 자신을 반환
+        PoolingManager.Instance.Release(gameObject);
     }
 
 
