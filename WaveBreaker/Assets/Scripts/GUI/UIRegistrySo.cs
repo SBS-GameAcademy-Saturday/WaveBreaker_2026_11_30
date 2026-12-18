@@ -13,6 +13,7 @@ public class UIRegistrySo : ScriptableObject
             if(prefab != null && prefab.TryGetComponent<T>(out var ui))
                 return ui;
         }
+        
         return null;
     }
 }

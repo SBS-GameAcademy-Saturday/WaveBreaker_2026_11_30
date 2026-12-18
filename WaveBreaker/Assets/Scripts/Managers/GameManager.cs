@@ -24,11 +24,15 @@ public class GameManager : Managers<GameManager>
     public float StageTimer { get; private set; } = 0;
     public float StageElapsedTime { get; private set; } = 0;
 
+    private HUD _gameHud;
+    
     private void Start()
     {
         StageTimer = stageDataSo.StageTimer;
         GameState = GameState.Start;
+        _gameHud = GUIManager.Instance.Show<HUD>();
         StartCoroutine(GameStartCountDownPopup());
+        
     }
     
     private void Update()
@@ -44,13 +48,14 @@ public class GameManager : Managers<GameManager>
         }
         StageElapsedTime = stageDataSo.StageTimer - StageTimer;
         
-        GUIManager.Instance.GameHud.SetTimer(StageTimer);
+        _gameHud.SetTimer(StageTimer);
     }
 
     private IEnumerator GameStartCountDownPopup()
     {
         yield return StartCoroutine(GUIManager.Instance.
-            GameStartCountDownPopup.CountDown(stageDataSo.StartCountDown));
+            Show<GameStartCountDownPopup>().
+            CountDown(stageDataSo.StartCountDown));
         GameState = GameState.Playing;
     }
 
