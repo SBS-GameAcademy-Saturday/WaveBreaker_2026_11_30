@@ -6,11 +6,6 @@ using Random = UnityEngine.Random;
 
 public class SpawnManager : Managers<SpawnManager>
 {
-    public enum SpawnType
-    {
-        RewardItem
-    }
-
     // 몬스터 Prefab
     [SerializeField] private StageDataSo stageDataSo;
 
@@ -25,16 +20,10 @@ public class SpawnManager : Managers<SpawnManager>
 
     // 플레이어를 중심으로 몬스터를 스폰할 최대 Radius
     [SerializeField] private float spawnMaxRadius;
-
-    // 스폰 주기
-    [SerializeField] private float spawnTimer = 1;
-
+    
     private ObjectPool<GameObject> _rewardItemPool;
     
     private List<MonsterSpawner> _monsterSpawners;
-
-    // 스폰한 경과 시간
-    private float _spawnElapsedTime = 0;
 
     protected override void Init()
     {
@@ -48,12 +37,6 @@ public class SpawnManager : Managers<SpawnManager>
                 _monsterSpawners.Add(new MonsterSpawner(stageLevelData, monsterDataSo));
             }
         }
-    }
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        _spawnElapsedTime = 0;
     }
     
     // Update is called once per frame

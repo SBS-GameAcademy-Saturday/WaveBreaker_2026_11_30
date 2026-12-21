@@ -1,16 +1,72 @@
+using System;
+using System.Collections.Generic;
+using UnityEditorInternal;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GameResultScene : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    // Title
+    [SerializeField] private GameObject victoryContainer;
+    [SerializeField] private GameObject defeatContainer;
+    
+    // Reward
+    [SerializeField] private GameObject rewardContainer;
+    [SerializeField] private List<RewardItem> rewardItems;
+    
+    // Buttons
+    [SerializeField] private Button restartButton;
+    [SerializeField] private Button lobbyButton;
+
+    public void GameVictory()
     {
-        
+        victoryContainer.SetActive(true);
+        defeatContainer.SetActive(false);
+        rewardContainer.SetActive(true);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void ClearRewardItems()
     {
-        
+        foreach (var item in rewardItems)
+        {
+            item.gameObject.SetActive(false);
+        }
+    }
+    
+    public void SetRewardItem(Sprite icon, int amount)
+    {
+        foreach (var rewardItem in rewardItems)
+        {
+            if (rewardItem.gameObject.activeInHierarchy)
+            {
+                continue;
+            }
+            rewardItem.SetItemData(icon, amount);
+            rewardItem.gameObject.SetActive(true);
+            return;
+        }
+    }
+    
+    public void GameDefeate()
+    {
+        victoryContainer.SetActive(false);
+        defeatContainer.SetActive(true);
+        rewardContainer.SetActive(false);
+    }
+    
+    private void OnRestartButton()
+    {
+        Debug.Log("OnRestartButton");
+    }
+    
+    private void OnLobbyButton()
+    {
+        Debug.Log("OnLobbyButton");
+    }
+    
+    private void OnEnable()
+    {
+        restartButton.onClick.AddListener(OnRestartButton);
+        lobbyButton.onClick.AddListener(OnLobbyButton);
     }
 }

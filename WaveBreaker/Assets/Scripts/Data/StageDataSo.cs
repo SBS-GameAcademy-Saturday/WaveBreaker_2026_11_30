@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName="StageData",menuName="Data/Stage",order=3)]
 public class StageDataSo : ScriptableObject
@@ -8,6 +9,14 @@ public class StageDataSo : ScriptableObject
     public int StageTimer = 600;
     public float StartCountDown = 3;
     public List<StageLevelData> StageLevelDatas = new List<StageLevelData>();
+    public List<StageRewardData> StageRewardDatas = new List<StageRewardData>();
+}
+
+[Serializable]
+public class StageRewardData
+{
+    public int RewardItemId;
+    public int RewardItemCount;
 }
 
 [Serializable]
