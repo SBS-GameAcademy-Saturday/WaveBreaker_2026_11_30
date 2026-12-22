@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEditorInternal;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class GameResultScene : MonoBehaviour
@@ -56,7 +57,7 @@ public class GameResultScene : MonoBehaviour
     
     private void OnRestartButton()
     {
-        Debug.Log("OnRestartButton");
+        SceneFader.Instance.LoadScene("MainGame");
     }
     
     private void OnLobbyButton()

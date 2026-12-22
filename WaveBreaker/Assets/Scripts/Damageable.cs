@@ -23,6 +23,12 @@ public class Damageable : MonoBehaviour , IMonsterDataInitializer
     {
         currentHealth = maxHealth;
         _invincibleTimer = 0;
+        
+        if (gameObject.CompareTag("Player"))
+        {
+            var hud = GUIManager.Instance.Get<HUD>();
+            hud.SetPlayerHealth(currentHealth, maxHealth);
+        }
     }
 
     private void Update()
@@ -58,6 +64,12 @@ public class Damageable : MonoBehaviour , IMonsterDataInitializer
         if (_animator != null)
         {
             _animator.SetTrigger(Constants.HitString);
+        }
+
+        if (gameObject.CompareTag("Player"))
+        {
+            var hud = GUIManager.Instance.Get<HUD>();
+            hud.SetPlayerHealth(currentHealth, maxHealth);
         }
         
         if (currentHealth <= 0)

@@ -1,19 +1,16 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public class Title : MonoBehaviour
+public class Title : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] private TextMeshProUGUI tapToStartText;
 
     [SerializeField] private float fadeTime = 1f;
+    [SerializeField] private float startDelay = 1;
 
     private float _timer;
-    
-    private void Start()
-    {
-            
-    }
 
     private void Update()
     {
@@ -24,5 +21,12 @@ public class Title : MonoBehaviour
         Color currentColor = tapToStartText.color;
         currentColor.a = alpha;
         tapToStartText.color = currentColor;
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if(_timer < startDelay)
+            return;
+        SceneFader.Instance.LoadScene("MainGame");
     }
 }

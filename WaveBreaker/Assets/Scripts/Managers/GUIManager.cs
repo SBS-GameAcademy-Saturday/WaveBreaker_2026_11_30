@@ -8,7 +8,7 @@ public class GUIManager : Managers<GUIManager>
     
     private Dictionary<Type, Component> _uis = new Dictionary<Type, Component>();
     
-    private T Get<T>() where T : Component
+    public T Get<T>() where T : Component
     {
         if (_uis.TryGetValue(typeof(T), out var cached))
             return (T)cached;
