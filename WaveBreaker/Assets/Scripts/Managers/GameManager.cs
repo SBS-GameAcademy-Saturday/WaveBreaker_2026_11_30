@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 // GameManager : 게임에 대한 전반적인 데이터를 관리하는 객체
 // Stage 데이터, 몬스터 데이터, 게임 진행 상황... 
@@ -22,7 +23,6 @@ public class GameManager : Managers<GameManager>
         public int Amount;
     }
     
-    [SerializeField] private StageDataSo stageDataSo;
     [SerializeField] private ItemDataSo itemDataSo;
 
     public Transform player;
@@ -32,19 +32,23 @@ public class GameManager : Managers<GameManager>
     public float StageTimer { get; private set; } = 0;
     public float StageElapsedTime { get; private set; } = 0;
 
+    public StageData CurrentStageData { get; private set; }
+    
     private HUD _gameHud;
     
-    private void Start()
+    private void SetCurrentStageData(StageData stageData)
     {
-        StageTimer = stageDataSo.StageTimer;
+        CurrentStageData = stageData;
+        StageTimer = CurrentStageData.StageTimer;
         GameState = GameState.Start;
         _gameHud = GUIManager.Instance.Show<HUD>();
         StartCoroutine(GameStartCountDownPopup());
-        
     }
     
     private void Update()
     {
+        if(GameState != GameState.Playing)
+            return;
         if(IsGameEnd())
             return;
         StageTimer -= Time.deltaTime;
@@ -54,7 +58,7 @@ public class GameManager : Managers<GameManager>
             StageTimer = 0;
             Victory();
         }
-        StageElapsedTime = stageDataSo.StageTimer - StageTimer;
+        StageElapsedTime = CurrentStageData.StageTimer - StageTimer;
         
         _gameHud.SetTimer(StageTimer);
     }
@@ -63,7 +67,7 @@ public class GameManager : Managers<GameManager>
     {
         yield return StartCoroutine(GUIManager.Instance.
             Show<GameStartCountDownPopup>().
-            CountDown(stageDataSo.StartCountDown));
+            CountDown(CurrentStageData.StartCountDown));
         GameState = GameState.Playing;
     }
 
@@ -73,7 +77,7 @@ public class GameManager : Managers<GameManager>
         
         // 보상 아이템을 정보
         List<RewardItem> rewardItems = new List<RewardItem>();
-        foreach (var rewardData in stageDataSo.StageRewardDatas)
+        foreach (var rewardData in CurrentStageData.StageRewardDatas)
         {
             var itemData = itemDataSo.GetItemData(rewardData.RewardItemId);
             if (itemData != null)

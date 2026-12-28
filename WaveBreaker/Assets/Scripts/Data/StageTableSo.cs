@@ -4,8 +4,27 @@ using UnityEngine;
 using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName="StageData",menuName="Data/Stage",order=3)]
-public class StageDataSo : ScriptableObject
+public class StageTableSo : ScriptableObject
 {
+    public List<StageData> StageDatabases = new List<StageData>();
+}
+
+public enum StageMode
+{
+    Easy,
+    Normal,
+    Hard
+}
+
+[Serializable]
+public class StageData
+{
+    public int StageId;
+    public string StageName;
+    public string StageDescription;
+    public StageMode StageMode;
+    public Sprite StageIcon;
+    public int StageLevel;
     public int StageTimer = 600;
     public float StartCountDown = 3;
     public List<StageLevelData> StageLevelDatas = new List<StageLevelData>();
