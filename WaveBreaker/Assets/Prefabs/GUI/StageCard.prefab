@@ -1843,6 +1843,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f101c0fefd6faf94fa6a15f10bb2c94d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StageCard
+  colorDataSo: {fileID: 11400000, guid: cae58873283787d4996a38cd6f2cc3e2, type: 2}
+  roofBg: {fileID: 6350795571289572933}
+  roofLine: {fileID: 3578641168063907168}
+  roofLight: {fileID: 9087240548359090581}
+  labelBg: {fileID: 6517986434272178050}
+  stageFrameDeco: {fileID: 8256571541187737858}
+  stageFrameBorder: {fileID: 2002541890602879465}
+  modeText: {fileID: 4558756333802967587}
+  nameText: {fileID: 8575672855487650524}
+  descText: {fileID: 4221415747566312186}
+  iconImage: {fileID: 3965676402296009345}
+  starIcons:
+  - {fileID: 6385168889181444228}
+  - {fileID: 3216409629346860545}
+  - {fileID: 1580962170737494793}
+  - {fileID: 5250482956111685828}
+  - {fileID: 230154723478499505}
+  activeStarIcon: {fileID: 21300000, guid: 9df071fc991d04edfa8f599804dc1b1f, type: 3}
+  inactiveStarIcon: {fileID: 21300000, guid: fb74f516971d940b2aaf441c2526a3ac, type: 3}
+  playButton: {fileID: 5681392487681569921}
 --- !u!1 &7887827448034002069
 GameObject:
   m_ObjectHideFlags: 0
@@ -2216,10 +2236,73 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4479059779336231379, guid: cdad55d6bde1c49e5a1f655c0af628e0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5681392487681569921}
   m_SourcePrefab: {fileID: 100100000, guid: cdad55d6bde1c49e5a1f655c0af628e0, type: 3}
 --- !u!224 &6009694935085853960 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 149195245516058034, guid: cdad55d6bde1c49e5a1f655c0af628e0, type: 3}
   m_PrefabInstance: {fileID: 5869516303700115642}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7435884226024615944 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3910572209475186866, guid: cdad55d6bde1c49e5a1f655c0af628e0, type: 3}
+  m_PrefabInstance: {fileID: 5869516303700115642}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &8024399521628526953 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4479059779336231379, guid: cdad55d6bde1c49e5a1f655c0af628e0, type: 3}
+  m_PrefabInstance: {fileID: 5869516303700115642}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5681392487681569921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8024399521628526953}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 7435884226024615944}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []

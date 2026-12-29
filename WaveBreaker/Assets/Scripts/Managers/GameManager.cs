@@ -36,7 +36,7 @@ public class GameManager : Managers<GameManager>
     
     private HUD _gameHud;
     
-    private void SetCurrentStageData(StageData stageData)
+    public void SetCurrentStageData(StageData stageData)
     {
         CurrentStageData = stageData;
         StageTimer = CurrentStageData.StageTimer;
