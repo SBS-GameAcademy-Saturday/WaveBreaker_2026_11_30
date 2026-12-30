@@ -19,7 +19,7 @@ MonoBehaviour:
     StageMode: 0
     StageIcon: {fileID: -6117487652570732681, guid: 8863cd1c4c2da8c44a518802cb505651, type: 3}
     StageLevel: 1
-    StageTimer: 300
+    StageTimer: 10
     StartCountDown: 3
     StageLevelDatas:
     - Order: 1

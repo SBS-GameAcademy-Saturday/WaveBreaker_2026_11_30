@@ -27,6 +27,6 @@ public class Title : MonoBehaviour, IPointerClickHandler
     {
         if(_timer < startDelay)
             return;
-        SceneFader.Instance.LoadScene("MainGame");
+        SceneLoader.Instance.LoadScene(SceneName.Lobby);
     }
 }

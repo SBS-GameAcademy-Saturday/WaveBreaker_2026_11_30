@@ -94,7 +94,7 @@ public class Damageable : MonoBehaviour , IMonsterDataInitializer
         else
         {
             _animator.SetBool(Constants.DeathString,true);
-            GameManager.Instance.GameOver();
+            LevelManager.Instance.GameOver();
         }
     }
 

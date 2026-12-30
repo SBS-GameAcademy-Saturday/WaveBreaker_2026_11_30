@@ -22,8 +22,13 @@ public class SpawnManager : Managers<SpawnManager>
     private ObjectPool<GameObject> _rewardItemPool;
     
     private List<MonsterSpawner> _monsterSpawners;
-    
-    public void SetCurrentStageData(StageData stageData)
+
+    private void Start()
+    {
+        SetCurrentStageData(GameManager.Instance.CurrentStageData);
+    }
+
+    void SetCurrentStageData(StageData stageData)
     {
         _monsterSpawners = new List<MonsterSpawner>();
         foreach (var stageLevelData in stageData.StageLevelDatas)
@@ -39,12 +44,12 @@ public class SpawnManager : Managers<SpawnManager>
     void Update()
     {
         if (player == null || 
-            GameManager.Instance.IsGameEnd())
+            LevelManager.Instance.IsGameEnd())
             return;
 
         foreach (var monsterSpawnerStrategy in _monsterSpawners)
         {
-            monsterSpawnerStrategy.Update(GameManager.Instance.StageElapsedTime,
+            monsterSpawnerStrategy.Update(LevelManager.Instance.StageElapsedTime,
                 GetSpawnPositionOnPlayer());
         }
     }

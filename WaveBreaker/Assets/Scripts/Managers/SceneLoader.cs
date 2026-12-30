@@ -3,7 +3,14 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class SceneFader : Managers<SceneFader>
+public enum SceneName
+{
+    Title,
+    Lobby,
+    MainGame,
+}
+
+public class SceneLoader : PersistentManagers<SceneLoader>
 {
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField] private float fadeTime = 0.5f;
@@ -13,10 +20,14 @@ public class SceneFader : Managers<SceneFader>
         base.Init();
         canvasGroup.alpha = 0;
         canvasGroup.blocksRaycasts = false;
-        DontDestroyOnLoad(this);
     }
 
-    public void LoadScene(string sceneName)
+    public void LoadScene(SceneName sceneName)
+    {
+        LoadScene(sceneName.ToString());
+    }
+
+    void LoadScene(string sceneName)
     {
         StopAllCoroutines();
         StartCoroutine(LoadSceneRoutine(sceneName));
@@ -38,7 +49,6 @@ public class SceneFader : Managers<SceneFader>
             yield return null;
             canvasGroup.alpha = Mathf.MoveTowards(canvasGroup.alpha, 
                 targetAlpha, Time.deltaTime / fadeTime);
-            Debug.Log(canvasGroup.alpha);
         }
     }
 }

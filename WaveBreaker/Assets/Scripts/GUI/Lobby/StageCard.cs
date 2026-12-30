@@ -71,6 +71,7 @@ public class StageCard : MonoBehaviour
 
     private void OnClick()
     {
-        SceneFader.Instance.LoadScene("MainGame");
+        GameManager.Instance.SetCreateStageData(_stageData);
+        SceneLoader.Instance.LoadScene(SceneName.MainGame);
     }
 }

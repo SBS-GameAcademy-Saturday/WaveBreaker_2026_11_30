@@ -19,7 +19,7 @@ public class EnemyController : MonoBehaviour
 
     private void Start()
     {
-        target = GameManager.Instance.player;
+        target = LevelManager.Instance.player;
     }
 
     private void FixedUpdate()
@@ -48,9 +48,9 @@ public class EnemyController : MonoBehaviour
     {
         if (_damageable.IsDead)
             return true;
-        if (GameManager.Instance.player == null)
+        if (LevelManager.Instance.player == null)
             return true;
-        if(GameManager.Instance.IsGameEnd())
+        if(LevelManager.Instance.IsGameEnd())
             return true;
         return false;
     }
