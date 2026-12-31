@@ -36,6 +36,7 @@ public class PlayerExp : MonoBehaviour
         {
             _level++;
             _exp = 0;
+            GUIManager.Instance.Show<ExpRewardPanel>();
         }
     }
     

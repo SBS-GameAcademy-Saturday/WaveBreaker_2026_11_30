@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da379009197f1af4c9c9172ffa349762, type: 3}
+  m_Name: WeaponData
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponTableSo
+  WeaponDatabases:
+  - WeaponID: 1
+    WeaponType: 0
+    WeaponName: "\uC131\uACBD"
+    WeaponDesc: "\uC8FC\uC704\uB97C \uB3CC\uBA70 \uB2FF\uC740 \uC801\uC744 \uACF5\uACA9\uD569\uB2C8\uB2E4"
+    WeaponGradeType: 0
+    WeaponPrefab: {fileID: 2762247118886815998, guid: f62390739ca0ab84e8459b1c8902a840, type: 3}
+    WeaponIcon: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+    Levels:
+    - EffectDesc: "\uC131\uACBD\uC774 \uC8FC\uC704\uB97C \uB3D5\uB2C8\uB2E4"
+      Count: 1
+      Damage: 10
+    - EffectDesc: "\uC131\uACBD +1\uAC1C"
+      Count: 2
+      Damage: 10
+    - EffectDesc: "\uACF5\uACA9\uB825 +10"
+      Count: 2
+      Damage: 20
+    - EffectDesc: "\uC131\uACBD +1\uAC1C"
+      Count: 3
+      Damage: 20
+    - EffectDesc: "\uACF5\uACA9\uB825 +10"
+      Count: 3
+      Damage: 30
+    - EffectDesc: "\uC131\uACBD +1\uAC1C"
+      Count: 4
+      Damage: 30
+    - EffectDesc: "\uACF5\uACA9\uB825 +10"
+      Count: 4
+      Damage: 40
+    - EffectDesc: "\uC131\uACBD +1\uAC1C, \uACF5\uACA9\uB825 +10"
+      Count: 5
+      Damage: 50

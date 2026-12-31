@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -23,6 +24,13 @@ public class WeaponRewardCard : MonoBehaviour
     [SerializeField] private Sprite activeStarIcon;
     [SerializeField] private Sprite inactiveStarIcon;
 
+    public void SetData(WeaponData weaponData, int nextLevel, Action<WeaponData> onClick)
+    {
+        nameText.text = weaponData.WeaponName;
+        descText.text = weaponData.WeaponDesc;
+        iconImage.sprite = weaponData.WeaponIcon;
+    }
+    
     public void SetStageData(StageData stageData)
     {
         nameText.text = stageData.StageName;

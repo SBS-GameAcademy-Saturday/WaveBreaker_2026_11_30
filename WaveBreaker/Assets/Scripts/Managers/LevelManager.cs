@@ -38,6 +38,13 @@ public class LevelManager : Managers<LevelManager>
 
     private void Start()
     {
+#if UNITY_EDITOR
+        if (GameManager.Instance.CurrentStageData == null)
+        {
+            SetCurrentStageData(StageTableSo.GetDefaultStageData());
+            return;
+        }
+#endif
         SetCurrentStageData(GameManager.Instance.CurrentStageData);
     }
 

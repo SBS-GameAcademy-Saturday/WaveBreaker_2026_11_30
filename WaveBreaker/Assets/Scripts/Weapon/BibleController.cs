@@ -15,21 +15,36 @@ public class BibleController : MonoBehaviour
     private List<Transform> _bibles = new List<Transform>();
     // 공전 기준 Angle
     private float _currentAngle;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        AddBible();
-    }
 
+    public void SetLevel(WeaponLevelData weaponLevelData)
+    {
+        if (_bibles.Count < weaponLevelData.Count)
+        {
+            for (int i = _bibles.Count; i < weaponLevelData.Count; i++)
+            {
+                AddBible();
+            }
+        }
+
+        foreach (var bible in _bibles)
+        {
+            if (bible.TryGetComponent<Bible>(out var weapon))
+            {
+                weapon.SetDamage(weaponLevelData.Damage);
+            }
+        }
+    }
+    
+    private void AddBible()
+    {
+        GameObject newBible = Instantiate(weaponPrefab);
+        newBible.transform.position = transform.position;
+        _bibles.Add(newBible.transform);
+    }
+    
     // Update is called once per frame
     void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
-        {
-            AddBible();
-        }
-        
         // 시계 방향은 -=, 반시계 방향은 +=
         _currentAngle -= rotateSpeed * Time.deltaTime;
         if (_currentAngle <= -360f)
@@ -55,12 +70,7 @@ public class BibleController : MonoBehaviour
         }
     }
 
-    public void AddBible()
-    {
-        GameObject newBible = Instantiate(weaponPrefab);
-        newBible.transform.position = transform.position;
-        _bibles.Add(newBible.transform);
-    }
+
     
     // 공전 궤도
     private void OnDrawGizmos()
